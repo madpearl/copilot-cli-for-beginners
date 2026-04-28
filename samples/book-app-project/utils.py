@@ -1,4 +1,7 @@
-def print_menu():
+from books import Book
+
+
+def print_menu() -> None:
     print("\n📚 Book Collection App")
     print("1. Add a book")
     print("2. List books")
@@ -11,7 +14,7 @@ def get_user_choice() -> str:
     return input("Choose an option (1-5): ").strip()
 
 
-def get_book_details():
+def get_book_details() -> tuple[str, str, int]:
     title = input("Enter book title: ").strip()
     author = input("Enter author: ").strip()
 
@@ -19,18 +22,21 @@ def get_book_details():
     try:
         year = int(year_input)
     except ValueError:
-        print("Invalid year. Defaulting to 0.")
-        year = 0
+        raise ValueError("Publication year must be a valid number.")
 
     return title, author, year
 
 
-def print_books(books):
+def show_books(books: list[Book]) -> None:
+    """Display books in a user-friendly format."""
     if not books:
-        print("No books in your collection.")
+        print("No books found.")
         return
 
-    print("\nYour Books:")
+    print("\nYour Book Collection:\n")
+
     for index, book in enumerate(books, start=1):
-        status = "✅ Read" if book.read else "📖 Unread"
-        print(f"{index}. {book.title} by {book.author} ({book.year}) - {status}")
+        status = "✓" if book.read else " "
+        print(f"{index}. [{status}] {book.title} by {book.author} ({book.year})")
+
+    print()
